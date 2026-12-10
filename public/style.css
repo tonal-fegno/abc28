@@ -51,8 +51,9 @@ h1 {
 }
 
 h1 em {
-  font-family: "Playfair Display", serif;
+  font-family: "DM Serif Display", serif;
   font-style: italic;
+  font-weight: 400;
   background: var(--gold-grad);
   -webkit-background-clip: text;
   background-clip: text;
