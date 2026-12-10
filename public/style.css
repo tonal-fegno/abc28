@@ -1,0 +1,250 @@
+:root {
+  --teal-900: #031f1f;
+  --teal-800: #06302f;
+  --teal-700: #0a4541;
+  --teal-500: #12756d;
+  --gold-300: #f3dd9a;
+  --gold-400: #e1bd62;
+  --gold-500: #c9993a;
+  --gold-grad: linear-gradient(135deg, #f6e3a4 0%, #d6a94a 45%, #a9762a 100%);
+  --text: #eef3f1;
+  --muted: #a8c2bd;
+  --radius: 20px;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; min-height: 100%; }
+
+body {
+  font-family: "Poppins", system-ui, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(1200px 700px at 80% -10%, rgba(18, 117, 109, 0.45), transparent 60%),
+    radial-gradient(900px 600px at -10% 110%, rgba(201, 153, 58, 0.18), transparent 60%),
+    var(--teal-900);
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: clamp(24px, 5vw, 56px) 20px 48px;
+}
+
+.hero { text-align: center; margin-bottom: 28px; }
+
+.eyebrow {
+  margin: 0 0 10px;
+  font-size: 12px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold-400);
+}
+
+h1 {
+  margin: 0;
+  font-weight: 500;
+  font-size: clamp(30px, 5.5vw, 50px);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+h1 em {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  background: var(--gold-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.lead {
+  max-width: 520px;
+  margin: 14px auto 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: center;
+  padding: clamp(16px, 3vw, 28px);
+  border-radius: calc(var(--radius) + 8px);
+  background: linear-gradient(180deg, rgba(10, 69, 65, 0.55), rgba(6, 48, 47, 0.55));
+  border: 1px solid rgba(225, 189, 98, 0.22);
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.7);
+}
+
+.stage {
+  position: relative;
+  aspect-ratio: 1;
+  width: 100%;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--teal-800);
+  touch-action: none;
+  user-select: none;
+}
+
+.stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.stage.has-photo canvas { cursor: grab; }
+.stage.dragging canvas { cursor: grabbing; }
+.stage.drag-over { outline: 2px dashed var(--gold-400); outline-offset: -8px; }
+
+/* Hint sits over the ring's opening (centre ≈ 49.8%, 47% of the frame) */
+.drop-hint {
+  position: absolute;
+  left: 49.8%;
+  top: 40%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: max-content;
+  text-align: center;
+}
+
+.stage.has-photo .drop-hint { display: none; }
+
+.hint-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 22px;
+  border: 0;
+  border-radius: 999px;
+  font: 500 15px/1 "Poppins", sans-serif;
+  white-space: nowrap;
+  color: var(--teal-900);
+  background: var(--gold-grad);
+  box-shadow: 0 10px 30px -8px rgba(169, 118, 42, 0.7);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.hint-btn:hover { transform: translateY(-1px); }
+
+.hint-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.drop-hint small { color: #5f7d78; font-size: 13px; }
+
+.controls { display: flex; flex-direction: column; gap: 14px; }
+
+.adjust {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 16px;
+  background: rgba(3, 31, 31, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: opacity 0.2s;
+}
+
+.adjust[aria-disabled="true"] .tip,
+.adjust[aria-disabled="true"] .slider { opacity: 0.45; }
+
+.tip { margin: 0; font-size: 13px; color: var(--muted); }
+
+.slider {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 14px;
+  font-size: 14px;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.14);
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--gold-grad);
+  border: 2px solid var(--teal-900);
+  cursor: pointer;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--gold-400);
+  border: 2px solid var(--teal-900);
+  cursor: pointer;
+}
+
+.row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+
+.btn {
+  padding: 13px 12px;
+  white-space: nowrap;
+  border-radius: 12px;
+  font: 500 14px/1 "Poppins", sans-serif;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.15s, opacity 0.15s;
+}
+
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.btn.ghost {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.btn.ghost:not(:disabled):hover { background: rgba(255, 255, 255, 0.1); }
+
+.btn.primary {
+  padding: 17px 20px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--teal-900);
+  background: var(--gold-grad);
+  border: 0;
+  box-shadow: 0 14px 34px -12px rgba(201, 153, 58, 0.8);
+}
+
+.btn.primary:not(:disabled):hover { transform: translateY(-1px); }
+
+.privacy { margin: 4px 0 0; font-size: 12px; color: var(--muted); text-align: center; }
+
+:focus-visible { outline: 2px solid var(--gold-300); outline-offset: 2px; }
+
+@media (max-width: 820px) {
+  .card { grid-template-columns: 1fr; gap: 20px; }
+}
+
+@media (max-width: 420px) {
+  .page { padding-left: 16px; padding-right: 16px; }
+  .card { padding: 12px; }
+  .adjust { padding: 14px; }
+  .eyebrow { font-size: 11px; letter-spacing: 0.2em; }
+  .hint-btn { padding: 12px 18px; font-size: 14px; }
+}

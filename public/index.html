@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>ABC 28th Anniversary – Create your poster</title>
+  <meta name="description" content="Create a personalised poster to support the ABC 28th Anniversary campaign. Add your photo and download it." />
+  <meta property="og:title" content="ABC 28th Anniversary" />
+  <meta property="og:description" content="Create and download a poster with your own image." />
+  <meta property="og:image" content="https://tonal-fegno.github.io/abc28/assets/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="1200" />
+  <meta property="og:url" content="https://tonal-fegno.github.io/abc28/" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#06302f" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <p class="eyebrow">Make Relationship Through Business</p>
+      <h1>ABC <em>28th</em> Anniversary</h1>
+      <p class="lead">Create a personalised poster to support the campaign. Add your photo, adjust it, and download it.</p>
+    </header>
+
+    <section class="card">
+      <div class="stage" id="stage">
+        <canvas id="preview" width="1200" height="1200" aria-label="Poster preview"></canvas>
+        <div class="drop-hint" id="dropHint">
+          <button type="button" class="hint-btn" id="hintBtn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+            <span>Add your photo</span>
+          </button>
+          <small>or drop an image here</small>
+        </div>
+      </div>
+
+      <div class="controls">
+        <input type="file" id="fileInput" accept="image/*" hidden />
+
+        <div class="adjust" id="adjust" aria-disabled="true">
+          <p class="tip">Drag the photo to move it. Pinch or scroll to zoom.</p>
+          <label class="slider">
+            <span>Zoom</span>
+            <input type="range" id="zoom" min="1" max="4" step="0.01" value="1" disabled />
+          </label>
+          <div class="row">
+            <button type="button" class="btn ghost" id="resetBtn" disabled>Reset</button>
+            <button type="button" class="btn ghost" id="changeBtn">Upload photo</button>
+          </div>
+        </div>
+
+        <button type="button" class="btn primary" id="downloadBtn" disabled>Download poster</button>
+        <button type="button" class="btn ghost share" id="shareBtn" hidden disabled>Share</button>
+        <p class="privacy">Your photo stays on your device. Nothing is uploaded.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
